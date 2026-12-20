@@ -1,0 +1,12 @@
+SNOW FALLS UPWARD - FINAL PROJECT
+
+OPTION A: render on your own PC (Windows/Mac/Linux)
+  1. Install Node.js (LTS) from https://nodejs.org (one time).
+  2. Unzip this folder anywhere.
+  3. Windows: double-click RENDER_WINDOWS.bat      Mac/Linux: ./RENDER_MAC_LINUX.sh
+  4. Wait about 10-30 minutes. Your video: out/snow-falls-upward.mp4  (720x960, 155 s, with sound)
+
+OPTION B: render on GitHub (no strong PC needed) - see GITHUB_STEPS.txt
+  The workflow file is also provided as GITHUB_render.yml.txt (plain text you can paste into .github/workflows/render.yml).
+
+If a render stops, send the last 20 lines of the log to get it fixed.

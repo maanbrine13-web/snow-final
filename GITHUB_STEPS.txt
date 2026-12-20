@@ -1,0 +1,10 @@
+RENDER YOUR VIDEO ON GITHUB
+
+1. github.com > "+" > New repository (name: snow-upward, Public) > Create.
+2. Upload this whole unzipped folder (GitHub Desktop is easiest; the browser upload takes 100 files at a time).
+   It must contain the folders: ci, src, scripts, public, projects, sfx ... and the files package.json and package-lock.json.
+3. Create the workflow file: Add file > Create new file > name it   .github/workflows/render.yml
+   and paste the full text of GITHUB_render.yml.txt. Commit.
+4. Actions tab > "Render Snow Falls Upward" > Run workflow.
+5. When it finishes (1-3 hours): open the run > Artifacts > download "snow-falls-upward-video".
+   A good run prints "Rendering 4654 frames" then "Progress 5%, 10% ..." in the Render step.

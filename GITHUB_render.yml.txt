@@ -1,0 +1,33 @@
+name: Render Snow Falls Upward
+on:
+  workflow_dispatch:
+    inputs:
+      exact_timing:
+        description: Compute exact word timings first
+        type: boolean
+        default: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Setup
+        run: bash ci/setup.sh
+      - name: Exact timings
+        if: ${{ inputs.exact_timing }}
+        continue-on-error: true
+        run: bash ci/exact.sh
+      - name: Render
+        run: bash ci/render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snow-falls-upward-video
+          path: out/snow-falls-upward.mp4
+          retention-days: 14
